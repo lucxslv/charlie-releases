@@ -1,22 +1,38 @@
 # Charlie
 
-Instaladores do Charlie para Windows. O Charlie é um assistente que toca música, abre programas, organiza pastas e roda comandos no seu PC, e pergunta antes de fazer o que é arriscado.
+Instaladores oficiais do Charlie para Windows. O Charlie é um assistente que toca música, abre programas, organiza pastas e roda comandos no seu PC, e pergunta antes de fazer o que é arriscado. Saiba mais em **[iamcharlie.cv](https://iamcharlie.cv)**.
 
-Saiba mais e baixe em **[iamcharlie.cv](https://iamcharlie.cv)**.
+Requer Windows 10 ou 11 de 64 bits. Instala só para o seu usuário, sem pedir administrador.
 
-## Baixar
+## Instalar
 
-A versão mais recente está em [Releases](https://github.com/lucxslv/charlie-releases/releases/latest). Requer Windows 10 ou 11 de 64 bits.
+**Baixando:** abra a [versão mais recente](https://github.com/lucxslv/charlie-releases/releases/latest) e, em Assets, baixe `Charlie_X.Y.Z_x64-setup.exe`. Os arquivos `.sig` e `latest.json` são do atualizador do app; não precisa baixar.
 
-## Conferir o arquivo
-
-O instalador ainda não tem assinatura digital, então o Windows pode avisar que não o conhece. Para saber se o arquivo é o original, rode no PowerShell, na pasta onde você baixou:
+**Por comando**, no PowerShell:
 
 ```powershell
-Get-FileHash .\Charlie_1.2.0_x64-setup.exe
+irm iamcharlie.cv/install | iex
 ```
 
-O código que aparecer tem que ser igual ao SHA-256 mostrado ao lado do arquivo na página da versão.
+Ele baixa a versão mais recente, confere o SHA-256 e só então instala.
+
+## "O Windows protegeu o computador"
+
+O instalador ainda não tem assinatura digital, então o Windows pode mostrar esse aviso. Clique em **Mais informações** e depois em **Executar assim mesmo**. Se quiser ter certeza de que o arquivo é o original, confira antes, na pasta onde baixou:
+
+```powershell
+Get-FileHash .\Charlie_*_x64-setup.exe
+```
+
+O código tem que ser igual ao SHA-256 mostrado ao lado do arquivo na página da versão.
+
+## Atualizações
+
+Da 1.3.0 em diante, o Charlie avisa quando sai uma versão nova e só instala quando você clica em "Atualizar e reiniciar". Quem tem a 1.2.0 ou anterior precisa instalar a versão nova por cima uma vez.
+
+## Desinstalar
+
+Configurações do Windows → Aplicativos → Aplicativos instalados → Charlie → Desinstalar.
 
 ## Direitos
 
